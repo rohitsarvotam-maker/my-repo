@@ -3,7 +3,8 @@ import os
 import sqlite3
 import threading
 
-DB_PATH = os.environ.get("SKILLSWAP_DB", os.path.join(os.path.dirname(os.path.abspath(__file__)), "skillswap.db"))
+DB_PATH = _default_db_dir = "/tmp" if os.environ.get("VERCEL") else os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.environ.get("SKILLSWAP_DB", os.path.join(_default_db_dir, "skillswap.db"))
 
 # One process-wide lock: every write goes through it, so two requests can
 # never book the same slot or spend the same credit at once.
